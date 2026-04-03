@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { Play, Star, ArrowRight, ChevronLeft, ChevronRight, Leaf } from 'lucide-react';
 import talbina from '../talbina.webp';
@@ -63,6 +63,25 @@ export const Social: React.FC = () => {
   const touchEndX = useRef(0);
   const isDragging = useRef(false);
 
+  // Responsive card sizes
+  const [cardSize, setCardSize] = useState({ active: 380, inactive: 340, step: 400 });
+
+  useEffect(() => {
+    const update = () => {
+      const w = window.innerWidth;
+      if (w < 480) {
+        setCardSize({ active: w * 0.7, inactive: w * 0.6, step: w * 0.7 + 16 });
+      } else if (w < 768) {
+        setCardSize({ active: 320, inactive: 280, step: 336 });
+      } else {
+        setCardSize({ active: 380, inactive: 340, step: 400 });
+      }
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
   const nextVideo = () => setVideoIndex((prev) => (prev + 1) % youtubeShorts.length);
   const prevVideo = () => setVideoIndex((prev) => (prev - 1 + youtubeShorts.length) % youtubeShorts.length);
 
@@ -74,6 +93,12 @@ export const Social: React.FC = () => {
     const diff = touchStartX.current - touchEndX.current;
     if (diff > 50) nextVideo();
     else if (diff < -50) prevVideo();
+  };
+
+  // Card-level touch handlers (only for inactive cards so active iframe stays interactive)
+  const cardTouchHandlers = (isActive: boolean) => isActive ? {} : {
+    onTouchStart: (e: React.TouchEvent) => handleSwipeStart(e.touches[0].clientX),
+    onTouchEnd: (e: React.TouchEvent) => handleSwipeEnd(e.changedTouches[0].clientX),
   };
 
   const nextTestimonial = () => setTestimonialIndex((prev) => (prev + 1) % testimonials.length);
@@ -90,17 +115,12 @@ export const Social: React.FC = () => {
       {/* YouTube Shorts Carousel */}
       <div className="relative mb-16 md:mb-24">
         <div
-          className="flex justify-center items-center overflow-hidden cursor-grab active:cursor-grabbing select-none"
-          onTouchStart={(e) => handleSwipeStart(e.touches[0].clientX)}
-          onTouchEnd={(e) => handleSwipeEnd(e.changedTouches[0].clientX)}
-          onMouseDown={(e) => { e.preventDefault(); handleSwipeStart(e.clientX); }}
-          onMouseUp={(e) => handleSwipeEnd(e.clientX)}
-          onMouseLeave={(e) => { if (isDragging.current) handleSwipeEnd(e.clientX); }}
+          className="flex justify-center items-center overflow-hidden select-none"
         >
           <div
             className="flex gap-4 md:gap-6 transition-transform duration-500 ease-out items-center"
             style={{
-              transform: `translateX(calc(50% - ${(videoIndex + youtubeShorts.length) * 400 + 200}px))`,
+              transform: `translateX(calc(50% - ${(videoIndex + youtubeShorts.length) * cardSize.step + cardSize.active / 2}px))`,
             }}
           >
             {[...youtubeShorts, ...youtubeShorts, ...youtubeShorts].map((video, i) => {
@@ -116,10 +136,11 @@ export const Social: React.FC = () => {
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className="flex-shrink-0 rounded-[24px] md:rounded-[32px] overflow-hidden bg-[#0D4008] shadow-2xl cursor-pointer"
                   style={{
-                    width: isActive ? '380px' : '340px',
+                    width: `${isActive ? cardSize.active : cardSize.inactive}px`,
                     aspectRatio: '9/16',
                   }}
-                  onClick={() => setVideoIndex(realIndex)}
+                  onClick={() => !isActive && setVideoIndex(realIndex)}
+                  {...cardTouchHandlers(isActive)}
                 >
                   {Math.abs(i - (videoIndex + youtubeShorts.length)) <= 1 ? (
                     <iframe
