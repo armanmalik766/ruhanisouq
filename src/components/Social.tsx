@@ -1,10 +1,10 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { Play, Star, ArrowRight, ChevronLeft, ChevronRight, Leaf } from 'lucide-react';
-import talbina from '../talbina.png';
-import shampoo from '../shampoo.png';
-import soap from '../soap.png';
-import kalonji from '../kalonji.png';
+import talbina from '../talbina.webp';
+import shampoo from '../shampoo.webp';
+import soap from '../soap.webp';
+import kalonji from '../kalonji.webp';
 
 import { Gallery } from './Gallery';
 
@@ -121,14 +121,21 @@ export const Social: React.FC = () => {
                   }}
                   onClick={() => setVideoIndex(realIndex)}
                 >
-                  <iframe
-                    src={video.url}
-                    title={video.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="w-full h-full border-0"
-                    style={{ pointerEvents: isActive ? 'auto' : 'none' }}
-                  />
+                  {Math.abs(i - (videoIndex + youtubeShorts.length)) <= 1 ? (
+                    <iframe
+                      src={video.url}
+                      title={video.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      loading="lazy"
+                      className="w-full h-full border-0"
+                      style={{ pointerEvents: isActive ? 'auto' : 'none' }}
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-[#0D4008] flex items-center justify-center">
+                      <Play size={48} className="text-white/30" />
+                    </div>
+                  )}
                 </motion.div>
               );
             })}
@@ -183,6 +190,7 @@ export const Social: React.FC = () => {
               <img
                 src={testimonials[testimonialIndex].image}
                 alt={testimonials[testimonialIndex].product}
+                loading="lazy"
                 className="w-full h-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-700"
                 referrerPolicy="no-referrer"
               />

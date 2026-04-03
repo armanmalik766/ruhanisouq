@@ -1,31 +1,37 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { BestSellers } from './components/BestSellers';
-import { AboutUs } from './components/AboutUs';
-import { Features } from './components/Features';
-import { Social } from './components/Social';
 import { Footer } from './components/Footer';
-import Shop from './pages/Shop';
-import Learn from './pages/Learn';
-import ContactPage from './pages/ContactPage';
-import Videos from './pages/Videos';
-import Testimonials from './pages/Testimonials';
-import { ProductDetails } from './pages/ProductDetails';
-import Cart from './pages/Cart';
 import { motion, useScroll, useSpring } from 'motion/react';
 import ScrollToTop from './components/ScrollToTop';
 import { CartProvider } from './context/CartContext';
+
+// Lazy load below-fold home sections
+const AboutUs = lazy(() => import('./components/AboutUs').then(m => ({ default: m.AboutUs })));
+const Features = lazy(() => import('./components/Features').then(m => ({ default: m.Features })));
+const Social = lazy(() => import('./components/Social').then(m => ({ default: m.Social })));
+
+// Lazy load route pages
+const Shop = lazy(() => import('./pages/Shop'));
+const Learn = lazy(() => import('./pages/Learn'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const Videos = lazy(() => import('./pages/Videos'));
+const Testimonials = lazy(() => import('./pages/Testimonials'));
+const ProductDetails = lazy(() => import('./pages/ProductDetails').then(m => ({ default: m.ProductDetails })));
+const Cart = lazy(() => import('./pages/Cart'));
 
 function Home() {
   return (
     <main>
       <Hero />
       <BestSellers />
-      <AboutUs />
-      <Features />
-      <Social />
+      <Suspense fallback={null}>
+        <AboutUs />
+        <Features />
+        <Social />
+      </Suspense>
     </main>
   );
 }
@@ -54,18 +60,20 @@ function App() {
         
         <Header />
         
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/shop" element={<Shop />} />
-          <Route path="/learn" element={<Learn />} />
-          <Route path="/about" element={<Learn />} />
-          <Route path="/videos" element={<Videos />} />
-          <Route path="/testimonials" element={<Testimonials />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/collections/all" element={<Shop />} />
-          <Route path="/product/:id" element={<ProductDetails />} />
-          <Route path="/cart" element={<Cart />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/shop" element={<Shop />} />
+            <Route path="/learn" element={<Learn />} />
+            <Route path="/about" element={<Learn />} />
+            <Route path="/videos" element={<Videos />} />
+            <Route path="/testimonials" element={<Testimonials />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/collections/all" element={<Shop />} />
+            <Route path="/product/:id" element={<ProductDetails />} />
+            <Route path="/cart" element={<Cart />} />
+          </Routes>
+        </Suspense>
 
         <Footer />
       </div>

@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Leaf, ShieldCheck, Search, FlaskConical, CheckCircle2 } from 'lucide-react';
-import talbina from '../talbina.png';
+import talbina from '../talbina.webp';
 const icons = [
   { icon: <Leaf size={32} />, label: "Plant-based ingredients" },
   { icon: <ShieldCheck size={32} />, label: "Gluten-free" },
@@ -59,6 +59,7 @@ export const Features: React.FC = () => {
               <img
                 src={talbina}
                 alt="Probiotic Supplement"
+                loading="lazy"
                 className="w-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-700"
                 referrerPolicy="no-referrer"
               />

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import talbinaImg from '../talbina.png';
+import talbinaImg from '../talbina.webp';
 
 gsap.registerPlugin(ScrollTrigger);
 

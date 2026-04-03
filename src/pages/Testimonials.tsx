@@ -2,10 +2,10 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Star } from 'lucide-react';
 import { Contact } from '../components/Contact';
-import talbina from '../talbina.png';
-import shampoo from '../shampoo.png';
-import soap from '../soap.png';
-import kalonji from '../kalonji.png';
+import talbina from '../talbina.webp';
+import shampoo from '../shampoo.webp';
+import soap from '../soap.webp';
+import kalonji from '../kalonji.webp';
 
 const testimonials = [
   {

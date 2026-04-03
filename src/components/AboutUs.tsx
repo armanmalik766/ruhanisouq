@@ -1,9 +1,9 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import banner1 from '../Banner1.png';
-import banner2 from '../Banner2.png';
-import banner3 from '../Banner3.png';
+import banner1 from '../Banner1.webp';
+import banner2 from '../Banner2.webp';
+import banner3 from '../Banner3.webp';
 export const AboutUs: React.FC = () => {
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -62,6 +62,7 @@ export const AboutUs: React.FC = () => {
               src={banner1}
               alt="RuhaniSouq Banner"
               className="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-700"
+              loading="lazy"
               referrerPolicy="no-referrer"
             />
           </div>
@@ -69,6 +70,7 @@ export const AboutUs: React.FC = () => {
             <img
               src={banner2}
               alt="Ingredients"
+              loading="lazy"
               className="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-500"
               referrerPolicy="no-referrer"
             />
@@ -77,6 +79,7 @@ export const AboutUs: React.FC = () => {
             <img
               src={banner3}
               alt="Hands"
+              loading="lazy"
               className="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-500"
               referrerPolicy="no-referrer"
             />

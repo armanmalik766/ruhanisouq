@@ -9,10 +9,10 @@ export interface ProductDetailsType {
   description: string[];
 }
 
-import shampooImg from '../shampoo.png';
-import talbinaImg from '../talbina.png';
-import soapImg from '../soap.png';
-import kalonjiImg from '../kalonji.png';
+import shampooImg from '../shampoo.webp';
+import talbinaImg from '../talbina.webp';
+import soapImg from '../soap.webp';
+import kalonjiImg from '../kalonji.webp';
 
 export const productsList: ProductDetailsType[] = [
   {

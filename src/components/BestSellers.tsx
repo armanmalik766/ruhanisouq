@@ -47,9 +47,10 @@ export const ProductCard: React.FC<{ product: ProductDetailsType; index: number 
           id={isTarget ? "product-target-talbina" : undefined}
           className={`relative z-10 w-full h-full flex items-center justify-center transition-opacity duration-300 ${isTarget ? 'opacity-0' : 'opacity-100'}`}
         >
-          <img 
-            src={product.image} 
-            alt={product.name} 
+          <img
+            src={product.image}
+            alt={product.name}
+            loading="lazy"
             className="max-h-[160px] object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.4)] group-hover:scale-105 transition-transform duration-500"
             referrerPolicy="no-referrer"
           />
