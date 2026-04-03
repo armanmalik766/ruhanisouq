@@ -22,17 +22,19 @@ export const Gallery: React.FC = () => {
       <span className="text-primary/60 uppercase tracking-widest text-sm font-medium mb-4 block">Gallery</span>
       <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-serif mb-8 md:mb-16 tracking-tight">Crafted With Care</h2>
       
-      <div className="flex gap-4 animate-scroll">
-        {[...galleryImages, ...galleryImages].map((img, index) => (
-          <div key={index} className="flex-shrink-0 w-40 h-40 sm:w-52 sm:h-52 md:w-64 md:h-64 overflow-hidden group">
-            <img 
-              src={img} 
-              alt={`Gallery ${index}`} 
-              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-        ))}
+      <div className="overflow-hidden w-full">
+        <div className="flex gap-4 animate-scroll">
+          {[...galleryImages, ...galleryImages].map((img, index) => (
+            <div key={index} className="flex-shrink-0 w-36 h-36 sm:w-52 sm:h-52 md:w-64 md:h-64 overflow-hidden group">
+              <img
+                src={img}
+                alt={`Gallery ${index}`}
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </motion.div>
   );

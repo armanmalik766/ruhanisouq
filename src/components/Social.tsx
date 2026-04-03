@@ -212,10 +212,10 @@ export const Social: React.FC = () => {
         </AnimatePresence>
 
         {/* Testimonial Nav Buttons */}
-        <button onClick={prevTestimonial} className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-12 w-10 h-10 md:w-16 md:h-16 rounded-full bg-primary/5 backdrop-blur-sm flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+        <button onClick={prevTestimonial} className="absolute left-0 top-1/2 -translate-y-1/2 md:-translate-x-12 w-10 h-10 md:w-16 md:h-16 rounded-full bg-primary/5 backdrop-blur-sm flex items-center justify-center hover:bg-primary hover:text-white transition-all">
           <ChevronLeft size={24} />
         </button>
-        <button onClick={nextTestimonial} className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-12 w-10 h-10 md:w-16 md:h-16 rounded-full bg-primary/5 backdrop-blur-sm flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+        <button onClick={nextTestimonial} className="absolute right-0 top-1/2 -translate-y-1/2 md:translate-x-12 w-10 h-10 md:w-16 md:h-16 rounded-full bg-primary/5 backdrop-blur-sm flex items-center justify-center hover:bg-primary hover:text-white transition-all">
           <ChevronRight size={24} />
         </button>
 

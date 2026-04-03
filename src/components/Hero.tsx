@@ -116,7 +116,7 @@ export const Hero: React.FC = () => {
               className="flex justify-center lg:justify-start relative z-20"
             >
               <div className="relative group w-full flex justify-center lg:justify-start lg:-ml-12 lg:-my-32 -my-4 sm:-my-8">
-                <div className="absolute -inset-20 bg-white/5 rounded-full blur-[120px] group-hover:bg-white/10 transition-all"></div>
+                <div className="absolute -inset-4 md:-inset-20 bg-white/5 rounded-full blur-[80px] md:blur-[120px] group-hover:bg-white/10 transition-all"></div>
                 <img
                   src={talbinaImg}
                   alt="Ruhani Talbina"

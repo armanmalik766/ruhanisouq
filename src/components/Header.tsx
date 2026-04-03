@@ -54,14 +54,14 @@ export const Header: React.FC = () => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         style={{ backgroundColor, backdropBlur, paddingY, borderBottom: '1px solid', borderBottomColor }}
-        className="fixed top-0 left-0 right-0 z-[200] px-4 sm:px-6 md:px-12 flex items-center justify-between h-16 md:h-20"
+        className="fixed top-0 left-0 right-0 z-[200] px-3 sm:px-6 md:px-12 flex items-center justify-between h-14 sm:h-16 md:h-20"
       >
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 md:gap-3 group cursor-pointer min-w-0 md:min-w-[200px]">
-          <Leaf size={24} className="text-white group-hover:rotate-12 transition-transform flex-shrink-0 md:w-8 md:h-8" />
+        <Link to="/" className="flex items-center gap-1.5 sm:gap-2 md:gap-3 group cursor-pointer min-w-0 md:min-w-[200px]">
+          <Leaf size={20} className="text-white group-hover:rotate-12 transition-transform flex-shrink-0 sm:w-6 sm:h-6 md:w-8 md:h-8" />
           <div className="flex flex-col">
-            <span className="text-xl md:text-3xl font-serif font-bold tracking-tight text-white uppercase leading-none">ruhanisouq</span>
-            <span className="text-[6px] md:text-[8px] tracking-[0.3em] text-white/60 uppercase mt-0.5">A HIGHER STANDARD</span>
+            <span className="text-base sm:text-xl md:text-3xl font-serif font-bold tracking-tight text-white uppercase leading-none">ruhanisouq</span>
+            <span className="text-[5px] sm:text-[6px] md:text-[8px] tracking-[0.3em] text-white/60 uppercase mt-0.5">A HIGHER STANDARD</span>
           </div>
         </Link>
 
@@ -116,7 +116,7 @@ export const Header: React.FC = () => {
         </nav>
 
         {/* Right Side: Cart + Login + Mobile Menu */}
-        <div className="flex items-center gap-4 md:gap-10 text-white md:min-w-[200px] justify-end">
+        <div className="flex items-center gap-2 sm:gap-4 md:gap-10 text-white md:min-w-[200px] justify-end">
           <div className="hidden md:flex items-center gap-2 cursor-pointer hover:text-white/70 transition-colors text-base font-medium">
             <User size={22} />
             <span>Login</span>

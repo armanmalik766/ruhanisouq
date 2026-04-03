@@ -12,6 +12,10 @@
 }
 
 @layer base {
+  html {
+    overflow-x: hidden;
+  }
+
   body {
     @apply bg-surface text-primary font-sans antialiased overflow-x-hidden;
   }
