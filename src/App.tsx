@@ -4,12 +4,14 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { BestSellers } from './components/BestSellers';
 import { Footer } from './components/Footer';
-import { motion, useScroll, useSpring } from 'motion/react';
+import { motion } from 'motion/react';
 import ScrollToTop from './components/ScrollToTop';
 import { CartProvider } from './context/CartContext';
 
 // Lazy load below-fold home sections
-const AboutUs = lazy(() => import('./components/AboutUs').then(m => ({ default: m.AboutUs })));
+// Lazy load below-fold home sections
+const CatalogSection = lazy(() => import('./components/CatalogSection'));
+const FounderSection = lazy(() => import('./components/FounderSection'));
 const Features = lazy(() => import('./components/Features').then(m => ({ default: m.Features })));
 const Social = lazy(() => import('./components/Social').then(m => ({ default: m.Social })));
 
@@ -28,7 +30,8 @@ function Home() {
       <Hero />
       <BestSellers />
       <Suspense fallback={null}>
-        <AboutUs />
+        <CatalogSection />
+        <FounderSection />
         <Features />
         <Social />
       </Suspense>
@@ -37,26 +40,12 @@ function Home() {
 }
 
 function App() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
-
   return (
     <CartProvider>
       <Router>
         <ScrollToTop />
-        <div className="min-h-screen bg-primary selection:bg-accent selection:text-primary">
-        <motion.div
-          className="fixed bottom-12 left-12 right-12 h-[2px] bg-white/10 origin-left z-[100] rounded-full overflow-hidden"
-        >
-          <motion.div 
-            className="h-full bg-white"
-            style={{ scaleX }}
-          />
-        </motion.div>
+        <div className="min-h-screen bg-surface selection:bg-accent selection:text-white">
+
         
         <Header />
         

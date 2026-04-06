@@ -2,11 +2,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram, Youtube, ArrowRight, Leaf } from 'lucide-react';
 import { motion } from 'motion/react';
+import logo from '../ruhaniwhitelogo.png';
 
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#0D4008] py-16 md:py-24 px-4 sm:px-6 md:px-8 text-white border-t border-white/5">
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -14,12 +15,8 @@ export const Footer: React.FC = () => {
         className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-16"
       >
         <div className="space-y-8">
-          <Link to="/" className="flex items-center gap-3">
-            <Leaf size={32} className="text-white" />
-            <div className="flex flex-col">
-              <span className="text-3xl font-serif font-bold tracking-tight text-white uppercase leading-none">ruhanisouq</span>
-              <span className="text-[8px] tracking-[0.3em] text-white/60 uppercase mt-1">A HIGHER STANDARD</span>
-            </div>
+          <Link to="/" className="inline-block group">
+            <img src={logo} alt="Ruhani Souq" className="h-10 sm:h-12 md:h-16 w-auto object-contain transition-transform group-hover:scale-105" />
           </Link>
           <p className="text-lg font-light text-white/70 leading-relaxed">
             Setting a higher standard in purity, transparency, and quality for your health and wellness.
@@ -63,9 +60,9 @@ export const Footer: React.FC = () => {
             Join our community for wellness tips and exclusive offers.
           </p>
           <div className="flex border-b border-white/30 pb-2 group focus-within:border-accent transition-colors">
-            <input 
-              type="email" 
-              placeholder="Your email address" 
+            <input
+              type="email"
+              placeholder="Your email address"
               className="bg-transparent border-none outline-none flex-1 text-lg font-light placeholder:text-white/30"
             />
             <button className="hover:text-accent transition-colors">

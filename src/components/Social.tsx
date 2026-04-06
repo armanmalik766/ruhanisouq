@@ -69,12 +69,16 @@ export const Social: React.FC = () => {
   useEffect(() => {
     const update = () => {
       const w = window.innerWidth;
+      const gap = w < 768 ? 16 : 24; // gap-4 is 16px, gap-6 is 24px
+      
       if (w < 480) {
-        setCardSize({ active: w * 0.7, inactive: w * 0.6, step: w * 0.7 + 16 });
+        const active = w * 0.7;
+        const inactive = w * 0.6;
+        setCardSize({ active, inactive, step: inactive + gap });
       } else if (w < 768) {
-        setCardSize({ active: 320, inactive: 280, step: 336 });
+        setCardSize({ active: 320, inactive: 280, step: 280 + gap });
       } else {
-        setCardSize({ active: 380, inactive: 340, step: 400 });
+        setCardSize({ active: 380, inactive: 340, step: 340 + gap });
       }
     };
     update();
@@ -113,14 +117,14 @@ export const Social: React.FC = () => {
       </div>
 
       {/* YouTube Shorts Carousel */}
-      <div className="relative mb-16 md:mb-24">
+      <div className="relative mb-16 md:mb-24 w-full">
         <div
-          className="flex justify-center items-center overflow-hidden select-none"
+          className="w-full overflow-hidden select-none"
         >
           <div
-            className="flex gap-4 md:gap-6 transition-transform duration-500 ease-out items-center"
+            className="flex gap-4 md:gap-6 transition-transform duration-500 ease-out items-center w-max"
             style={{
-              transform: `translateX(calc(50% - ${(videoIndex + youtubeShorts.length) * cardSize.step + cardSize.active / 2}px))`,
+              transform: `translateX(calc(50vw - ${(videoIndex + youtubeShorts.length) * cardSize.step + cardSize.active / 2}px))`,
             }}
           >
             {[...youtubeShorts, ...youtubeShorts, ...youtubeShorts].map((video, i) => {
@@ -228,12 +232,11 @@ export const Social: React.FC = () => {
               <div className="pt-4 md:pt-5">
                 <cite className="text-base md:text-lg font-medium not-italic block text-[#0D4008]/60 italic mb-3">{testimonials[testimonialIndex].author}</cite>
                 <div className="flex items-center gap-3 flex-wrap">
-                  <span className="text-2xl md:text-3xl font-bold tracking-tighter text-[#0D4008]">amazon</span>
-                  <span className="text-base md:text-lg font-medium opacity-70">{testimonials[testimonialIndex].rating}</span>
-                  <div className="flex gap-0.5 text-primary">
-                    {[...Array(5)].map((_, i) => <Star key={i} fill="currentColor" size={12} />)}
+                  <span className="text-base md:text-lg font-bold text-[#0D4008]">{testimonials[testimonialIndex].rating}</span>
+                  <div className="flex gap-0.5 text-[#00853E]">
+                    {[...Array(5)].map((_, i) => <Star key={i} fill="currentColor" size={14} />)}
                   </div>
-                  <span className="text-sm opacity-50">({testimonials[testimonialIndex].reviewsCount})</span>
+                  <span className="text-sm opacity-50">({testimonials[testimonialIndex].reviewsCount} reviews)</span>
                 </div>
               </div>
             </div>

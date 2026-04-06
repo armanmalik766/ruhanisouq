@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import banner1 from '../Banner1.webp';
 import banner2 from '../Banner2.webp';
 import banner3 from '../Banner3.webp';
@@ -26,23 +27,23 @@ export const AboutUs: React.FC = () => {
         >
           <span className="text-primary/60 uppercase tracking-widest text-sm font-medium block">About Us</span>
           <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-serif leading-[0.9] tracking-tight">
-            Our Commitment<br />To You
+            Sunnah-Inspired<br />Living
           </h2>
           <div className="space-y-6 text-base md:text-lg font-light leading-relaxed opacity-90 max-w-xl">
             <p>
-              At ruhanisouq®, we're driven by a commitment to quality, transparency, and accountability. Every product is crafted with care, following Good Manufacturing Practice (GMP) standards that meet and exceed industry expectations.
+              Ruhani Souq is a brand that brings Sunnah-inspired products into modern life. We focus on products that are healthy, natural, and beneficial, rooted in Islamic teachings. Our aim is to help people embrace a simple and Sunnah-based lifestyle in today's world.
             </p>
             <p>
-              We believe that purity begins with intention. From ingredient sourcing to final testing, every step is guided by science, integrity, and our dedication to creating supplements you can trust. Our team of experts meticulously reviews each formula to ensure safety, authenticity, and consistency because your trust means everything to us.
+              In today's fast-paced lifestyle, many have moved away from natural and traditional ways. Ruhani Souq was created to reconnect people with pure, simple, and meaningful products — from Talbina and black seeds to natural soaps, hair care, and daily-use Islamic wellness items.
             </p>
           </div>
-          <button className="btn-outline group">
+          <Link to="/about" className="btn-outline group">
             Learn More <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
-          </button>
+          </Link>
 
           <div className="pt-12 border-t border-primary/10">
             <blockquote className="text-xl sm:text-2xl md:text-3xl font-serif italic leading-tight mb-4">
-              "I built ruhanisouq to set a higher standard for supplements I would take myself and give to my family."
+              "I started Ruhani Souq with a clear vision — to spread awareness about the Sunnah lifestyle and make these products easily available in a modern and trusted way."
             </blockquote>
             <cite className="text-lg font-medium not-italic opacity-70">
               — Muzafar Ruhani, Founder of RuhaniSouq

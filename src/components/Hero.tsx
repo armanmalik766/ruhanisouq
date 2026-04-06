@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import talbinaImg from '../talbina.webp';
+import  backgroundImage from '../backgroundBanner.png'
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -99,7 +100,7 @@ export const Hero: React.FC = () => {
       {/* Background leaf pattern with water drops */}
       <motion.div style={{ y: bgY }} className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=2000"
+          src={backgroundImage}
           alt="Leaves background"
           className="w-full h-full object-cover opacity-100"
           referrerPolicy="no-referrer"
@@ -127,7 +128,6 @@ export const Hero: React.FC = () => {
             </div>
 
             <motion.div
-              style={{ y: textY, opacity: textOpacity }}
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
@@ -140,7 +140,7 @@ export const Hero: React.FC = () => {
               <p className="text-sm sm:text-lg md:text-[22px] font-sans font-normal mb-6 md:mb-10 max-w-xl text-white/90 leading-snug">
                 Inspired by the Sunnah, made with<br className="hidden md:block" /> barley, saffron & wholesome natural ingredients
               </p>
-              <Link to="/shop" className="bg-[#F4F7F2] text-[#0D4008] px-8 sm:px-12 py-3 sm:py-4 text-base sm:text-lg font-medium flex items-center justify-center gap-3 hover:bg-white transition-all group rounded-none min-w-0 sm:min-w-[240px] w-fit">
+              <Link to="/shop" className="bg-gradient-to-r from-[#166B0E] to-[#0D4008] text-white px-8 sm:px-12 py-3 sm:py-4 text-base sm:text-lg font-bold flex items-center justify-center gap-3 hover:from-[#0D4008] hover:to-[#0A2805] transition-all group rounded-[8px] min-w-0 sm:min-w-[240px] w-fit">
                 Shop Now <ArrowRight className="group-hover:translate-x-2 transition-transform" size={24} />
               </Link>
             </motion.div>

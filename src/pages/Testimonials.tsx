@@ -14,8 +14,6 @@ const testimonials = [
     rating: 5,
     quote: "Made from pure barley as described in the Sunnah. I drink it every morning — it soothes my stomach, boosts my energy, and keeps me calm. My whole family loves it. Best quality talbina I've found!",
     author: 'Ayesha Noor',
-    amazonRating: 4.9,
-    amazonCount: '15K+',
     image: talbina
   },
   {
@@ -24,8 +22,6 @@ const testimonials = [
     rating: 5,
     quote: "My hair feels thicker, shinier, and healthier after just two weeks. The herbal ingredients are gentle on my scalp — no more itching or dryness. I'll never go back to chemical shampoos again!",
     author: 'Sarah Malik',
-    amazonRating: 4.8,
-    amazonCount: '22K+',
     image: shampoo
   },
   {
@@ -34,8 +30,6 @@ const testimonials = [
     rating: 5,
     quote: "Incredibly gentle yet effective. I switched from chemical soaps and the difference is night and day — no dryness, no irritation, just clean and nourished skin. The natural fragrance is lovely too.",
     author: 'Amina Rehman',
-    amazonRating: 4.7,
-    amazonCount: '18K+',
     image: soap
   },
   {
@@ -44,8 +38,6 @@ const testimonials = [
     rating: 5,
     quote: "The purest kalonji oil I've ever used — cold-pressed and authentic. I take a spoonful with honey every morning and use it on my hair. My immunity has improved and hair fall reduced dramatically!",
     author: 'Farhan Khan',
-    amazonRating: 4.6,
-    amazonCount: '12K+',
     image: kalonji
   }
 ];
@@ -114,24 +106,6 @@ const Testimonials: React.FC = () => {
 
               <div>
                 <p className="text-[#8BA870] italic text-lg">{t.author}</p>
-                
-                {/* Amazon Rating block */}
-                <div className="flex items-center gap-3 mt-4">
-                  <div className="text-2xl font-bold tracking-tighter text-[#0D4008]">amazon</div>
-                  <span className="font-bold text-[#0D4008] text-lg">{t.amazonRating}</span>
-                  <div className="flex gap-0.5 text-[#00853E]">
-                    {[...Array(5)].map((_, i) => (
-                      <Star 
-                        key={i} 
-                        size={16} 
-                        fill={i < Math.floor(t.amazonRating) ? "currentColor" : "transparent"} 
-                        strokeWidth={i < Math.floor(t.amazonRating) ? 0 : 2} 
-                        className={i >= Math.floor(t.amazonRating) ? "text-[#00853E]" : ""} 
-                      />
-                    ))}
-                  </div>
-                  <span className="text-[#8BA870] text-sm">({t.amazonCount})</span>
-                </div>
               </div>
             </div>
           </motion.div>

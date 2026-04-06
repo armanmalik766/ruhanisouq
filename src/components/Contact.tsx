@@ -107,18 +107,14 @@ export const Contact: React.FC = () => {
             Have a question or need help? We're always happy to connect.
           </p>
           
-          <div className="space-y-6">
-            <div>
-              <span className="text-xs uppercase tracking-widest text-[#0D4008]/60 block mb-2">Get in Touch:</span>
-              <a href="mailto:customer@ruhanisouq.com" className="text-xl font-medium text-[#0D4008] hover:underline">
-                customer@ruhanisouq.com
-              </a>
+            <div className="space-y-6">
+              <div>
+                <span className="text-xs uppercase tracking-widest text-[#0D4008]/60 block mb-2">Get in Touch:</span>
+                <a href="mailto:customer@ruhanisouq.com" className="text-xl font-medium text-[#0D4008] hover:underline">
+                  customer@ruhanisouq.com
+                </a>
+              </div>
             </div>
-            <div className="text-[#0D4008]/80">
-              <p>21515 Hawthorne Blvd, Suite 200</p>
-              <p>Torrance, CA 90503</p>
-            </div>
-          </div>
         </motion.div>
 
         <motion.div

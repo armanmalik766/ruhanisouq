@@ -50,8 +50,8 @@ export const Features: React.FC = () => {
           >
             <div className="space-y-6 md:space-y-8 mb-12 md:mb-20">
               <span className="text-[#4CAF50] text-2xl font-sans font-medium block">Why ruhanisouq</span>
-              <h2 className="text-3xl sm:text-4xl md:text-6xl lg:text-[92px] font-serif leading-[0.85] tracking-[-0.03em] text-[#0D4008]">
-                From pure Talbina to natural wellness essentials, every product is crafted with authentic ingredients you can trust.
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[64px] font-serif leading-[1.05] tracking-[-0.02em] text-[#0D4008]">
+                Pure Talbina & natural wellness — crafted with ingredients you can trust.
               </h2>
             </div>
 

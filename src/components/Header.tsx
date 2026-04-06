@@ -4,14 +4,10 @@ import { motion, useScroll, useTransform, AnimatePresence } from 'motion/react';
 import { ShoppingCart, User, ChevronDown, Leaf, ArrowRight, Video, Star, HelpCircle, Menu, X } from 'lucide-react';
 import { productsList } from '../data/products';
 import { useCart } from '../context/CartContext';
+import logo from '../ruhanilogo.webp';
 
 const shopCategories = [
   { name: "Best Sellers", active: true },
-  { name: "General Wellness", active: false },
-  { name: "Urinary and Digestive Health", active: false },
-  { name: "Energy and Performance", active: false },
-  { name: "Probiotic 3 IN 1", active: false },
-  { name: "Shop All", active: false },
 ];
 
 export const Header: React.FC = () => {
@@ -25,10 +21,10 @@ export const Header: React.FC = () => {
   const isSolidHeader = location.pathname.startsWith('/product') || location.pathname === '/cart';
   
   const { scrollY } = useScroll();
-  const backgroundColor = useTransform(scrollY, [0, 100], isSolidHeader ? ['rgba(13, 64, 8, 1)', 'rgba(13, 64, 8, 1)'] : ['rgba(13, 64, 8, 0)', 'rgba(13, 64, 8, 0.95)']);
-  const backdropBlur = useTransform(scrollY, [0, 100], isSolidHeader ? ['blur(0px)', 'blur(0px)'] : ['blur(0px)', 'blur(12px)']);
+  const backgroundColor = useTransform(scrollY, [0, 100], ['rgba(255, 255, 255, 1)', 'rgba(255, 255, 255, 0.98)']);
+  const backdropBlur = useTransform(scrollY, [0, 100], ['blur(0px)', 'blur(12px)']);
   const paddingY = useTransform(scrollY, [0, 100], isSolidHeader ? ['12px', '12px'] : ['20px', '12px']);
-  const borderBottomColor = useTransform(scrollY, [0, 100], isSolidHeader ? ['rgba(255, 255, 255, 0.1)', 'rgba(255, 255, 255, 0.1)'] : ['rgba(255, 255, 255, 0)', 'rgba(255, 255, 255, 0.1)']);
+  const borderBottomColor = useTransform(scrollY, [0, 100], ['rgba(13, 64, 8, 0.05)', 'rgba(13, 64, 8, 0.1)']);
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -57,19 +53,15 @@ export const Header: React.FC = () => {
         className="fixed top-0 left-0 right-0 z-[200] px-3 sm:px-6 md:px-12 flex items-center justify-between h-14 sm:h-16 md:h-20"
       >
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-1.5 sm:gap-2 md:gap-3 group cursor-pointer min-w-0 md:min-w-[200px]">
-          <Leaf size={20} className="text-white group-hover:rotate-12 transition-transform flex-shrink-0 sm:w-6 sm:h-6 md:w-8 md:h-8" />
-          <div className="flex flex-col">
-            <span className="text-base sm:text-xl md:text-3xl font-serif font-bold tracking-tight text-white uppercase leading-none">ruhanisouq</span>
-            <span className="text-[5px] sm:text-[6px] md:text-[8px] tracking-[0.3em] text-white/60 uppercase mt-0.5">A HIGHER STANDARD</span>
-          </div>
+        <Link to="/" className="flex items-center group cursor-pointer min-w-0 md:min-w-[200px]">
+          <img src={logo} alt="Ruhani Souq" className="h-8 sm:h-10 md:h-12 lg:h-14 w-auto object-contain transition-transform group-hover:scale-105" />
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-12 text-base font-medium text-white">
-          <Link to="/" className="hover:text-white/70 transition-colors">Home</Link>
+        <nav className="hidden lg:flex items-center gap-12 text-base font-medium text-[#0D4008]">
+          <Link to="/" className="hover:text-[#0D4008]/70 transition-colors">Home</Link>
           <div 
-            className="flex items-center gap-1 cursor-pointer hover:text-white/70 transition-colors relative h-20"
+            className="flex items-center gap-1 cursor-pointer hover:text-[#0D4008]/70 transition-colors relative h-20"
             onMouseEnter={() => setIsShopOpen(true)}
             onMouseLeave={() => setIsShopOpen(false)}
           >
@@ -78,7 +70,7 @@ export const Header: React.FC = () => {
             </Link>
           </div>
           <div 
-            className="flex items-center gap-1 cursor-pointer hover:text-white/70 transition-colors relative h-20"
+            className="flex items-center gap-1 cursor-pointer hover:text-[#0D4008]/70 transition-colors relative h-20"
             onMouseEnter={() => setIsLearnOpen(true)}
             onMouseLeave={() => setIsLearnOpen(false)}
           >
@@ -97,7 +89,7 @@ export const Header: React.FC = () => {
                 >
                   <Link to="/about" className="flex items-center gap-3 px-6 py-3 hover:bg-white/10 transition-colors text-white">
                     <Leaf size={18} />
-                    <span className="text-sm font-medium">About Natural Life Labs</span>
+                    <span className="text-sm font-medium">About Ruhani Souq</span>
                   </Link>
                   <Link to="/videos" className="flex items-center gap-3 px-6 py-3 hover:bg-white/10 transition-colors text-white">
                     <Video size={18} />
@@ -112,20 +104,20 @@ export const Header: React.FC = () => {
               )}
             </AnimatePresence>
           </div>
-          <Link to="/contact" className="hover:text-white/70 transition-colors">Contact Us</Link>
+          <Link to="/contact" className="hover:text-[#0D4008]/70 transition-colors">Contact Us</Link>
         </nav>
 
         {/* Right Side: Cart + Login + Mobile Menu */}
-        <div className="flex items-center gap-2 sm:gap-4 md:gap-10 text-white md:min-w-[200px] justify-end">
-          <div className="hidden md:flex items-center gap-2 cursor-pointer hover:text-white/70 transition-colors text-base font-medium">
+        <div className="flex items-center gap-2 sm:gap-4 md:gap-10 text-[#0D4008] md:min-w-[200px] justify-end">
+          <div className="hidden md:flex items-center gap-2 cursor-pointer hover:text-[#0D4008]/70 transition-colors text-base font-medium">
             <User size={22} />
             <span>Login</span>
           </div>
-          <Link to="/cart" className="flex items-center gap-1 md:gap-2 cursor-pointer hover:text-white/70 transition-colors text-sm md:text-base font-medium">
+          <Link to="/cart" className="flex items-center gap-1 md:gap-2 cursor-pointer hover:text-[#0D4008]/70 transition-colors text-sm md:text-base font-medium">
             <div className="relative">
               <ShoppingCart size={20} className="md:w-[22px] md:h-[22px]" />
               {cartCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-white text-[#0D4008] text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                <span className="absolute -top-2 -right-2 bg-[#0D4008] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
@@ -135,7 +127,7 @@ export const Header: React.FC = () => {
 
           {/* Hamburger Menu Button - Mobile only */}
           <button 
-            className="lg:hidden flex items-center justify-center w-10 h-10 text-white"
+            className="lg:hidden flex items-center justify-center w-10 h-10 text-[#0D4008]"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -231,7 +223,7 @@ export const Header: React.FC = () => {
                     >
                       <div className="pl-4 pb-4 space-y-2">
                         <Link to="/about" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 text-white/70 text-base py-2 hover:text-white transition-colors">
-                          <Leaf size={16} /> About Us
+                          <Leaf size={16} /> About Ruhani Souq
                         </Link>
                         <Link to="/videos" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 text-white/70 text-base py-2 hover:text-white transition-colors">
                           <Video size={16} /> Videos
@@ -277,7 +269,7 @@ export const Header: React.FC = () => {
                     key={i} 
                     to="/shop"
                     onClick={() => setIsShopOpen(false)}
-                    className={`flex items-center justify-between py-4 cursor-pointer group transition-all ${cat.active ? 'text-[#4CAF50]' : 'text-white/80 hover:text-white'}`}
+                    className={`flex items-center justify-between py-4 cursor-pointer group transition-all ${cat.active ? 'text-white font-semibold' : 'text-white/80 hover:text-white'}`}
                   >
                     <span className="text-xl font-medium tracking-tight">{cat.name}</span>
                     <ArrowRight size={20} className={`opacity-0 group-hover:opacity-100 transition-all transform translate-x-[-10px] group-hover:translate-x-0 ${cat.active ? 'opacity-100 translate-x-0' : ''}`} />
